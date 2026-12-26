@@ -90,3 +90,18 @@ i.ji{border:0!important;border-radius:0!important;padding:0!important;margin:0;b
 .edit #stick:not(.fix){display:none}.srow b:not(:has(i)){justify-content:center}
 #useb{position:fixed!important}
 @media(max-height:420px){#fsb{right:86px}}
+/* keyboard and mouse: thumbs' buttons go, techniques sit in a bar with their keys */
+#keys{display:none}
+.kbm #stick{display:none}.kbm #touch{cursor:crosshair}
+.kbm #pad{left:50%;right:auto;bottom:18px;width:auto;height:auto;display:flex;gap:12px;align-items:flex-end;transform:translateX(-50%) scale(var(--bs));transform-origin:50% 100%}
+.kbm #pad button{position:relative;inset:auto!important;translate:none!important;scale:none!important;flex:none;overflow:visible}
+.kbm #pad .a1,.kbm #pad .a2,.kbm #pad .a3,.kbm #pad .a4,.kbm #pad .a5,.kbm #pad .a6,.kbm #pad .a8{display:none!important}
+.kbm #pad .J{width:58px;height:58px}.kbm #pad #j0{order:1}.kbm #pad #j1{order:2}.kbm #pad #j2{order:3}.kbm #pad #j3{order:4}.kbm #pad .a7{order:5}.kbm #pad .a9{order:6}.kbm #pad .a10{order:0}
+.kbm #gdw{right:auto!important;left:50%;bottom:auto;top:-16px;transform:translateX(-50%);width:180px}
+.kbm #pad button:after{content:attr(data-key);position:absolute;left:-6px;top:-8px;min-width:20px;padding:1px 5px;background:#f3ead6;color:#1a1414;border-radius:4px;font:900 12px/1.4 "Zen Kaku Gothic New",system-ui,sans-serif;text-align:center;box-shadow:0 1px 3px #000}
+.kbm #useb{bottom:112px;translate:none!important;scale:none!important;padding-left:14px}.kbm #useb:after{content:attr(data-key);order:-1;display:inline-block;margin-right:9px;min-width:22px;padding:1px 6px;background:#f3ead6;color:#1a1414;border-radius:4px;font-size:13px;text-shadow:none}.kbm #useb:not(.hide){display:flex;align-items:center}
+.kbm #keys:not(.hide){display:grid;gap:4px;left:14px;bottom:16px;color:var(--cream);font-size:13px;font-weight:700;text-shadow:0 1px 3px #000;pointer-events:none}.talking #keys{display:none!important}
+#keys div{display:flex;align-items:center;gap:8px}kbd{min-width:24px;padding:1px 6px;background:rgba(243,234,214,.94);color:#1a1414;border-radius:4px;font:900 12px/1.45 "Zen Kaku Gothic New",system-ui,sans-serif;text-align:center;text-shadow:none}
+.kbm #to{counter-reset:o}.kbm #to button{counter-increment:o}.kbm #to button:after{content:counter(o);margin-left:10px;padding:0 6px;background:#f3ead6;color:#1a1414;border-radius:3px;font-size:12px;text-shadow:none}
+@media(max-height:620px){.kbm #keys{display:none!important}}
+@media(max-width:700px){.kbm #keys{display:none!important}}
