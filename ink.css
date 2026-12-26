@@ -117,3 +117,6 @@ i.ji{border:0!important;border-radius:0!important;padding:0!important;margin:0;b
 @media(max-height:420px){.di{width:42px;height:42px}#hub .on .di{transform:translateY(-3px) scale(1.08)}}@media(max-width:420px){.di{width:52px;height:52px}}
 /* nothing shows through behind the bottom menu */
 body:has(#menu.dock:not(.hide)) :is(#pad,#useb,#stick,#keys,#toast,#banner){visibility:hidden}
+/* exam results */
+.exl{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-top:1px solid rgba(201,162,86,.25)}.exl:first-child{border-top:0}.exl span{min-width:0;font-weight:700}.exl small,.exam li small{display:block;font-weight:500;color:#cfc3b0}.mk{flex:none;font-size:14px;color:#e6dac4}.mk.y{color:#9fd48a}.mk.n{color:#ff9a86}
+.exam{border-left:5px solid #8a7a68}.exam.pass{border-left-color:#c9a256}.exam>div{width:100%}.exam ol{margin:2px 0 8px;padding-left:22px;font-size:14px}.exam li{padding:3px 0}.exam li.y::marker{color:#9fd48a}.exam li.n::marker{color:#ff9a86}#page article>div{min-width:0;flex:1}
