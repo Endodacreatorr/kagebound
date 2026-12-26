@@ -1,6 +1,6 @@
 // World data: people, clans, techniques, ranks, items, missions. All names and lore are original to KAGEBOUND.
 'use strict';
-K.RANKS = ['Initiate', 'Runner', 'Shade', 'Captain'];
+K.RANKS = ['Academy Student', 'Genin', 'Chunin', 'Special Jonin'];
 K.RANKXP = [0, 4, 9, 15]; // level needed
 K.RARITY = { Common: [.46, '#b9b3a4'], Uncommon: [.26, '#7fb58a'], Rare: [.15, '#6aa7d8'], Epic: [.08, '#b58ae0'], Legendary: [.04, '#e8b04a'], Mythic: [.01, '#e8604a'] };
 K.CLANS = {

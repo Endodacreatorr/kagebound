@@ -2,7 +2,7 @@
 'use strict';
 (function () {
   const G = (...a) => Object.fromEntries(a.map(x => [x, 1]));
-  K.RANKS = ['Initiate', 'Runner', 'Shade', 'Captain', 'High Captain', 'Night Hand', 'Voice of the Valley']; K.RANKXP = [0, 4, 9, 15, 21, 27, 34]; K.RANKM = [0, 3, 8, 15, 24, 34, 46];
+  K.RANKS = ['Academy Student', 'Genin', 'Chunin', 'Special Jonin', 'Jonin', 'ANBU', 'Kage Candidate']; K.RANKXP = [0, 4, 9, 15, 21, 27, 34]; K.RANKM = [0, 3, 8, 15, 24, 34, 46];
   const L = (sex, hair, hc, ey, o, top, trim, bot, acc, g, e) => Object.assign({ sex, hair, hairCol: hc, eyeCol: ey, outfit: o, top, trim, bottom: bot, shoes: '#2c241f', accent: acc, metal: '#b98f45', gear: g }, e);
   const P = (reg, n, role, power, home, day, clan, voice, bio, look, o) => Object.assign({ n, role, power, grow: .12, brave: .7, home, day, clan, voice, bio, look, reg }, o);
   Object.assign(K.PEOPLE, {
