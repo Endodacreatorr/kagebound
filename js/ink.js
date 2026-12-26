@@ -1,0 +1,12 @@
+// The ink look: painted technique icons (ForgeGUI sheet, one row per element) and menu icons in the same palette.
+'use strict';
+(function () {
+  const U = K.ui, ROW = ['fire', 'water', 'wind', 'lightning', 'earth', 'clan', 'none', 'grove', 'rime', 'steam', 'squall', 'lode'], T = { homing: 0, dash: 14, spikes: 12, ring: 13, beam: 11, decoy: 10, barrier: 13, regen: 0, pull: 14, stun: 15, copies: 5, veil: 10, slam: 4, meteor: 8, choir: 2, seal: 0, armor: 13, zone: 6, serpent: 8, lift: 2, fan: 10, eye: 2, wall: 4, blink: 3, storm: 11, heal: 0, sense: 13, confuse: 2, dread: 7, root: 9, gate: 6, erase: 14, clones: 5, wheel: 5, fist: 15, lance: 8, forest: 7, prison: 12, magma: 6, orbit: 3, geyser: 1, sand: 5, grow: 4, pin: 9, mind: 2, watch: 13, rollout: 5, dusk: 10, hush: 2, stare: 7, summon: 7 }, SPEC = { 'water ring': 1, 'water zone': 2, 'water serpent': 9, 'water armor': 1, 'earth zone': 15, 'earth armor': 4, 'lightning armor': 3, 'steam geyser': 1 };
+  const at = (i, e) => `<i class="ji" style="background-position:${(i / 15 * 100).toFixed(3)}% ${(Math.max(0, ROW.indexOf(e)) / 11 * 100).toFixed(3)}%"></i>`; U.ji = at;
+  U.glyph = id => { const J = K.JUTSU[id], e = J.t === 'heal' || J.t === 'regen' ? 'grove' : J.hot ? 'fire' : J.el === 'slag' ? 'fire' : ROW.includes(J.el) ? J.el : 'none'; return at(SPEC[J.el + ' ' + J.t] ?? T[J.t] ?? 15, e); };
+  const EI = { fire: 0, water: 1, wind: 2, lightning: 3, earth: 4 }; U.eli = e => EI[e] !== undefined ? at(EI[e], e) : e === 'twin' ? at(2, 'clan') : '';
+  // menu pictures: same cream, vermilion, gold and black as the technique icons
+  const C = { '#3f7a72': '#a3231a', '#efe2be': '#f3e4c4', '#c8452f': '#c8281c', '#f6ead0': '#f3e4c4', '#e8803a': '#c9a256', '#3a4a66': '#3a2f2c', '#d2502c': '#c8281c', '#e8b04a': '#c9a256', '#f2e0b4': '#f3e4c4', '#5a6a9a': '#8f1810', '#dfe6f4': '#f3e4c4', '#ffd45a': '#e6c36c', '#2f7f78': '#a3231a', '#d8a032': '#c9a256', '#c4683a': '#6a1a12', '#8a9ab8': '#c8281c' }; for (const k in K.ICON) if (k !== 'up') K.ICON[k] = K.ICON[k].replace(/#[0-9a-f]{6}/g, c => C[c] || c);
+  const op0 = U.open; U.open = function () { const r = op0.apply(this, arguments), d = document.getElementById('dkface'), f = document.getElementById('face'); if (d && f) d.getContext('2d').drawImage(f, 0, 0, d.width, d.height); return r; };
+  const hud0 = U.hud; let la = ''; U.hud = dt => { hud0(dt); const a = K.S.aff, n = document.getElementById('nat'); if (a !== la || n.firstChild && n.firstChild.tagName === 'svg') { la = a; n.innerHTML = U.eli(a) || n.innerHTML; } };
+})();
