@@ -29,12 +29,12 @@
   }
   Object.assign(K.WILD, { iwakado: 'wolfw', shiosato: 'beetlew', kuraimori: 'boarw', mizukagami: 'snakew' });
   // ---------------- the map ----------------
-  const MN = 216, ST = 2160 / MN; let cv = null, job = null; K.mapReady = () => cv && !job;
+  const MN = 360, ST = 2160 / MN; let cv = null, job = null; K.mapReady = () => cv && !job;
   K.mapWork = function (ms) { // painted a few rows at a time while you play
     if (cv && !job) return; if (!cv) { cv = document.createElement('canvas'); cv.width = cv.height = MN; job = { j: 0, g: cv.getContext('2d') }; job.im = job.g.createImageData(MN, 1); } const t0 = performance.now(); do { const j = job.j++, D = job.im.data; for (let i = 0; i < MN; i++) { const x = (i + .5) * ST - 1080, z = 1080 - (j + .5) * ST, h = W.groundG(x, z), sh = (W.groundG(x + 7, z + 7) - h) * 7, k = i * 4; let c; if (h < 1.2) c = h < -2 ? [92, 146, 168] : [120, 172, 182]; else { c = W.tint(x, z, h, clamp(Math.abs(sh) / 60), .5, 1).map(v => 62 + v * 178); const w = K.REG[K.cellAt(clamp(Math.round(x / 720), -1, 1), clamp(Math.round(z / 720), -1, 1))]; if (!w.hot && noise(x * .012 + (w.seed || 0), z * .012) > .52) c = c.map((v, q) => v * (q === 1 ? .9 : .78)); } D[k] = c[0] + sh; D[k + 1] = c[1] + sh; D[k + 2] = c[2] + sh; D[k + 3] = 255; } job.g.putImageData(job.im, 0, j); if (job.j >= MN) { job = null; return; } } while (performance.now() - t0 < ms);
   };
   const NAMES = [['tr', 'Training ground'], ['qu', 'Old shrine'], ['ca', 'Camp'], ['cv', 'Cave'], ['tp', 'Temple'], ['wo', 'Deep wood'], ['rd', 'Way-station']];
-  const seen = (X, Z) => { const s = K.S.seen, i = Math.floor((X + 1080) / SZ), j = Math.floor((Z + 1080) / SZ); return s && s[clamp(j, 0, N - 1) * N + clamp(i, 0, N - 1)] === '1'; };
+  K.mapPic = () => cv; const seen = K.seenAt = (X, Z) => { const s = K.S.seen, i = Math.floor((X + 1080) / SZ), j = Math.floor((Z + 1080) / SZ); return s && s[clamp(j, 0, N - 1) * N + clamp(i, 0, N - 1)] === '1'; };
   // draws the country around (cx, cz) at s pixels per metre
   K.drawMap = function (g, w, h, cx, cz, s, big) {
     const X = x => (x - cx) * s + w / 2, Y = z => h / 2 - (z - cz) * s; g.fillStyle = '#5c92a8'; g.fillRect(0, 0, w, h); g.imageSmoothingEnabled = true; if (cv) g.drawImage(cv, X(-1080), Y(1080), 2160 * s, 2160 * s); const inn = (x, z, p = 0) => X(x) > -p && X(x) < w + p && Y(z) > -p && Y(z) < h + p; g.lineCap = g.lineJoin = 'round';

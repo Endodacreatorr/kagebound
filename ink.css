@@ -105,3 +105,15 @@ i.ji{border:0!important;border-radius:0!important;padding:0!important;margin:0;b
 .kbm #to{counter-reset:o}.kbm #to button{counter-increment:o}.kbm #to button:after{content:counter(o);margin-left:10px;padding:0 6px;background:#f3ead6;color:#1a1414;border-radius:3px;font-size:12px;text-shadow:none}
 @media(max-height:620px){.kbm #keys{display:none!important}}
 @media(max-width:700px){.kbm #keys{display:none!important}}
+/* map page fills the menu */
+#page:has(#chart){padding:0;overflow:hidden;display:block;position:relative}#chart{position:absolute;inset:0;overflow:hidden;background:#e4d3ac}
+#chart #bmap{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;border:0;box-shadow:none;touch-action:none;cursor:grab;display:block}#chart #bmap:active{cursor:grabbing}#chart:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px #171313,inset 0 0 46px rgba(60,28,12,.5)}
+#chart .mzb,#chart .mzp{position:absolute;z-index:1;bottom:26px;display:flex;gap:10px}#chart .mzb{left:18px}#chart .mzp{right:16px;flex-direction:column}#chart .gh{background:rgba(18,14,14,.9)}#chart .mzp button{width:48px;height:48px;padding:0;font-size:25px;line-height:1}
+@media(max-height:420px){#chart .mzb,#chart .mzp{bottom:14px}#chart .mzp button{width:42px;height:42px}}
+/* painted icons */
+.di{display:block;width:60px;height:60px;background:url(assets/ui/dock.webp) 0 0/600% 100% no-repeat;filter:drop-shadow(0 3px 3px rgba(0,0,0,.6));transition:transform .2s cubic-bezier(.2,.9,.25,1)}#hub button:hover .di{transform:translateY(-4px) scale(1.08)}#hub .on .di{transform:translateY(-7px) scale(1.12)}
+.bi{display:block;width:68%;aspect-ratio:1;background:url(assets/ui/btn.webp) 0 0/900% 100% no-repeat;pointer-events:none}#pad .a1 .bi{width:72%}
+#dashb .bi,#thrb .bi{width:56%;margin-top:-9px}#dashb span,#thrb span{position:absolute;bottom:5px}
+@media(max-height:420px){.di{width:42px;height:42px}#hub .on .di{transform:translateY(-3px) scale(1.08)}}@media(max-width:420px){.di{width:52px;height:52px}}
+/* nothing shows through behind the bottom menu */
+body:has(#menu.dock:not(.hide)) :is(#pad,#useb,#stick,#keys,#toast,#banner){visibility:hidden}

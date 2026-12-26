@@ -1,6 +1,6 @@
 // KAGEBOUND core: namespace, maths helpers, asset loading and the shared toon material.
 'use strict';
-const K = globalThis.K = { version: '0.6.0', dir: 'assets/' };
+const K = globalThis.K = { version: '0.6.1', dir: 'assets/' };
 const B3 = globalThis.BABYLON;
 const TAU = Math.PI * 2;
 const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
